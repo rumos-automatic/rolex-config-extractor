@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolex Config Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Rolex Config Extractor</h1>
+
+    <div id="status-container">
+      <p id="status-text">準備完了</p>
+    </div>
+
+    <div id="progress-container" style="display: none;">
+      <div id="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <p id="progress-text">0 / 0</p>
+    </div>
+
+    <div id="button-container">
+      <button id="start-btn" class="btn primary">抽出開始</button>
+      <button id="stop-btn" class="btn danger" style="display: none;">停止</button>
+    </div>
+
+    <div id="result-container" style="display: none;">
+      <p id="result-text"></p>
+      <button id="download-btn" class="btn success">CSVダウンロード</button>
+    </div>
+
+    <div id="error-container" style="display: none;">
+      <p id="error-text" class="error"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

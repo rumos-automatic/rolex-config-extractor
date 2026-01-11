@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Rolex Config Extractor",
+  "version": "2.0.0",
+  "description": "Rolex公式サイトから全時計設定をCSVで抽出（サイドパネル版）",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.rolex.com/*"
+  ],
+  "action": {
+    "default_title": "Rolex Config Extractor"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.rolex.com/*/watches/configure*"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

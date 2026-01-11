@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #333; color: #fff; }
+    canvas { margin: 10px; border: 1px solid #666; }
+    .icon-container { display: flex; gap: 20px; align-items: center; }
+    button { padding: 10px 20px; margin: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Rolex Config Extractor - Icon Generator</h1>
+  <p>Click the button to download icons. Save them as icon16.png, icon48.png, icon128.png</p>
+
+  <div class="icon-container">
+    <div>
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <br><button onclick="download('icon16')">Download 16x16</button>
+    </div>
+    <div>
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <br><button onclick="download('icon48')">Download 48x48</button>
+    </div>
+    <div>
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <br><button onclick="download('icon128')">Download 128x128</button>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const scale = size / 128;
+
+      // Background - dark
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(0, 0, size, size);
+
+      // Gold crown shape (simplified Rolex-style)
+      ctx.fillStyle = '#c9a227';
+
+      // Crown base
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size * 0.35;
+
+      // Draw 5-point crown
+      ctx.beginPath();
+
+      // Bottom of crown
+      ctx.moveTo(cx - r, cy + r * 0.3);
+
+      // Left point
+      ctx.lineTo(cx - r * 0.8, cy - r * 0.2);
+      ctx.lineTo(cx - r * 0.6, cy - r * 0.8);
+      ctx.lineTo(cx - r * 0.4, cy - r * 0.2);
+
+      // Center point (taller)
+      ctx.lineTo(cx, cy - r);
+
+      // Right side
+      ctx.lineTo(cx + r * 0.4, cy - r * 0.2);
+      ctx.lineTo(cx + r * 0.6, cy - r * 0.8);
+      ctx.lineTo(cx + r * 0.8, cy - r * 0.2);
+      ctx.lineTo(cx + r, cy + r * 0.3);
+
+      // Bottom
+      ctx.lineTo(cx - r, cy + r * 0.3);
+
+      ctx.closePath();
+      ctx.fill();
+
+      // Add "R" letter in center
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = `bold ${size * 0.25}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('R', cx, cy + size * 0.05);
+    }
+
+    // Draw all icons
+    ['icon16', 'icon48', 'icon128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+
+    function download(id) {
+      const canvas = document.getElementById(id);
+      const link = document.createElement('a');
+      link.download = id + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

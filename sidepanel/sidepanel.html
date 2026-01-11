@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Rolex Config Extractor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 16px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 18px;
+      color: #c9a227;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: #c9a227;
+      border-radius: 50%;
+    }
+    .status-section {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .status-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    .status-value {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .status-value.ready { color: #4ade80; }
+    .status-value.running { color: #facc15; }
+    .status-value.error { color: #f87171; }
+    .status-value.complete { color: #60a5fa; }
+
+    .progress-section {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #444;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c9a227, #e6c85a);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .current-model {
+      font-size: 14px;
+      color: #ccc;
+    }
+    .current-step {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .stats-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #c9a227;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-primary {
+      background: #c9a227;
+      color: #000;
+    }
+    .btn-primary:hover {
+      background: #e6c85a;
+    }
+    .btn-primary:disabled {
+      background: #555;
+      color: #888;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #444;
+      color: #fff;
+    }
+    .btn-secondary:hover {
+      background: #555;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .log-section {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+    }
+    .log-header {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .log-container {
+      height: 200px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 11px;
+      line-height: 1.6;
+      background: #1a1a1a;
+      border-radius: 4px;
+      padding: 8px;
+    }
+    .log-entry {
+      color: #aaa;
+    }
+    .log-entry.success { color: #4ade80; }
+    .log-entry.error { color: #f87171; }
+    .log-entry.info { color: #60a5fa; }
+    .log-entry.warning { color: #facc15; }
+
+    .error-box {
+      background: #7f1d1d;
+      border: 1px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .error-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <h1>Rolex Extractor</h1>
+
+  <div class="status-section">
+    <div class="status-label">ステータス</div>
+    <div id="status" class="status-value ready">準備完了</div>
+  </div>
+
+  <div class="error-box" id="error-box">
+    <div id="error-text"></div>
+  </div>
+
+  <div class="progress-section" id="progress-section" style="display: none;">
+    <div class="progress-header">
+      <span>進捗</span>
+      <span id="progress-text">0 / 0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="current-model" id="current-model">-</div>
+    <div class="current-step" id="current-step">-</div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stat-box">
+      <div class="stat-number" id="models-count">0</div>
+      <div class="stat-label">モデル数</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" id="entries-count">0</div>
+      <div class="stat-label">抽出件数</div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="start-btn">抽出開始</button>
+  <button class="btn btn-danger" id="stop-btn" style="display: none;">停止</button>
+  <button class="btn btn-secondary" id="download-btn" style="display: none;">CSVダウンロード</button>
+
+  <div class="log-section">
+    <div class="log-header">
+      <span>ログ</span>
+      <span id="log-count">0件</span>
+    </div>
+    <div class="log-container" id="log-container"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

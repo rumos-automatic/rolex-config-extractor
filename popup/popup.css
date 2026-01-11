@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #1a1a1a;
+  color: #ffffff;
+  min-width: 320px;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: #c9a227;
+  border-bottom: 1px solid #333;
+  padding-bottom: 12px;
+}
+
+#status-container {
+  text-align: center;
+  padding: 8px;
+  background: #2a2a2a;
+  border-radius: 6px;
+}
+
+#status-text {
+  font-size: 14px;
+  color: #888;
+}
+
+#progress-container {
+  padding: 12px;
+  background: #2a2a2a;
+  border-radius: 6px;
+}
+
+#progress-bar {
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9a227, #d4af37);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+#progress-text {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+}
+
+#button-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: #c9a227;
+  color: #000;
+}
+
+.btn.primary:hover {
+  background: #d4af37;
+}
+
+.btn.primary:disabled {
+  background: #555;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.btn.danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #c82333;
+}
+
+.btn.success {
+  background: #28a745;
+  color: #fff;
+}
+
+.btn.success:hover {
+  background: #218838;
+}
+
+#result-container {
+  text-align: center;
+  padding: 12px;
+  background: #1e3a1e;
+  border-radius: 6px;
+}
+
+#result-text {
+  font-size: 14px;
+  color: #4caf50;
+  margin-bottom: 12px;
+}
+
+#error-container {
+  padding: 12px;
+  background: #3a1e1e;
+  border-radius: 6px;
+}
+
+.error {
+  font-size: 12px;
+  color: #f44336;
+}
